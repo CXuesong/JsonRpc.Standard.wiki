@@ -5,7 +5,7 @@ Welcome to the JsonRpc.Standard wiki!
 * [Advanced Usages](RPC-Server:-Advanced-Usages) (Under construction)
 
 ## Client
-* [Getting Started](RPC-Client:-Getting-Started)(Under construction)
+* [Getting Started](RPC-Client:-Getting-Started) (Under construction)
 
 ## Working with…
 * [Streams](JsonRpc.Streams)(Under construction)
