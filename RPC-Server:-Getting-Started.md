@@ -60,3 +60,15 @@ public class LibraryService : JsonRpcService
     }
 }
 ```
+Some points worth noting:
+*   The default JSON RPC method name is the CLR method name. You can specify `CamelCaseJsonRpcNamingStrategy` in JsonRpcMethodAttribute` or in `JsonRpcContractResolver.NamingStrategy`
+*   You can either implement your method synchronously or asynchronously, i.e. returning a `Task` or `Task<T>` is possible.
+*   `CancellationToken` in the parameters is a synonym of `RequestContext.CancellationToken`.
+    *   For a simple server-side implementation of operation cancellation, please take a look at `TestJsonRpcService.CancelRequest` in `UnitTestProject1`. As for `$/cancelRequest` implementation in Language Server, see [`InitializaionService.CancelRequest` in CXuesong/LanguageServer.NET](https://github.com/CXuesong/LanguageServer.NET/blob/master/DemoLanguageServer/Services/InitializaionService.cs).
+*   Optional parameters are supported. If some arguments are missing in the JSON-RPC request, their default values will be used.
+*   You may specify `AllowExtensionData = true` in the attribute to allow extra parameters passed to the method. You can later extract the parameters from `RequestContext.Request` property.
+*   Method-overloading is supported by distingushing the method parameter count and type (Number/String/Array/Object).
+*   You can report an error by returning a `ResponseError` object or throwing a `JsonRpcException` in your service implementation.
+*   You can set the response manually by setting  `RequestContext.Response` property.
+*   You can control the granularity of the settings by using, e.g., `JsonRpcScopeAttribute` & `JsonRpcParameterAttribute`.
+*   Service classes must have a public parameterless constructor. Or you may need to implement your own `IServiceFactory` and pass it to `ServiceHostBuilder`.
