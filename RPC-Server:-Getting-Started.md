@@ -135,3 +135,17 @@ static void Main(string[] args)
     Console.WriteLine("Server exited.");
 }
 ```
+
+## Test the server
+The following lines may indicate the runtime situation. Lines beginning with ">" are user's input; lines beginning with "<" are JSON-RPC server's output.
+```
+> {"id":"63835064#1","method":"putBook","params":{"book":{"title":"Somewhere Within the Shadows","author":"Juan Díaz Canales & Juanjo Guarnido","publishDate":"2004-01
+-01T00:00:00","isbn":"1596878177"}},"jsonrpc":"2.0"}
+< {"id":"63835064#1","result":null,"jsonrpc":"2.0"}
+> {"id":"63835064#2","method":"putBook","params":{"book":{"title":"Arctic Nation","author":"Juan Díaz Canales & Juanjo Guarnido","publishDate":"2004-01-01T00:00:00","
+isbn":"0743479351"}},"jsonrpc":"2.0"}
+< {"id":"63835064#2","result":null,"jsonrpc":"2.0"}
+Available books:
+> {"id":"63835064#3","method":"enumBooksIsbn","jsonrpc":"2.0"}
+< {"id":"63835064#3","result":["1596878177","0743479351"],"jsonrpc":"2.0"}
+```
