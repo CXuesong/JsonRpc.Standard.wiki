@@ -1,5 +1,5 @@
 ## Server
-* [Getting Started](../RPC-Server:-Getting-Started)
+* [Getting Started](RPC-Server:-Getting-Started)
 * [Advanced Usages](RPC-Server:-Advanced-Usages) (Under construction)
 
 ## Client
