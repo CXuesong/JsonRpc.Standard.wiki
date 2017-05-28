@@ -61,7 +61,7 @@ public class LibraryService : JsonRpcService
 }
 ```
 Some points worth noting:
-*   The default JSON RPC method name is the CLR method name. You can specify `CamelCaseJsonRpcNamingStrategy` in JsonRpcMethodAttribute` or in `JsonRpcContractResolver.NamingStrategy`
+*   The default JSON RPC method name is the CLR method name. You can specify `CamelCaseJsonRpcNamingStrategy` in `JsonRpcMethodAttribute` or in `JsonRpcContractResolver.NamingStrategy`
 *   You can either implement your method synchronously or asynchronously, i.e. returning a `Task` or `Task<T>` is possible.
 *   `CancellationToken` in the parameters is a synonym of `RequestContext.CancellationToken`.
     *   For a simple server-side implementation of operation cancellation, please take a look at `TestJsonRpcService.CancelRequest` in `UnitTestProject1`. As for `$/cancelRequest` implementation in Language Server, see [`InitializaionService.CancelRequest` in CXuesong/LanguageServer.NET](https://github.com/CXuesong/LanguageServer.NET/blob/master/DemoLanguageServer/Services/InitializaionService.cs).
@@ -75,7 +75,7 @@ Some points worth noting:
 *   By default, service classes must have a public parameterless constructor. Or you need to implement your own `IServiceFactory` and pass it to `ServiceHostBuilder`.
     *    If you need to use DI, consider passing your service provider as some `Feature`, and in your own `IServiceFactory` implementation, you may get the service provider from `RequestContext.Features`; then you may create the service instances using DI. See [`JsonRpc.AspNetCore.HttpContextServiceFactory`](https://github.com/CXuesong/JsonRpc.Standard/blob/master/JsonRpc.AspNetCore/HttpContextServiceFactory.cs) for an example implementation.
 
-## Listen for the requests
+## Configure the services
 First of all, we need to put all the service classes together, and do some basic configurations, so that it can actually process the `RequestMessage`s, and return the expected `ResponseMessage`s. This is where `IJsonRpcServiceHost` comes in. To configure the services, you need `JsonRpcServiceHostBuilder`, which can build `IJsonRpcServiceHost` instances. you may write something like this
 ```c#
 private static IJsonRpcServiceHost BuildServiceHost()
@@ -102,3 +102,8 @@ private static IJsonRpcServiceHost BuildServiceHost()
     return builder.Build();
 }
 ```
+We will use `IJsonRpcServiceHost` to process the incoming requests. Note that `IJsonRpcServiceHost.InvokeAsync` not only is asynchronous, but also supports concurrent calls.
+
+## Listen for the requests
+Hooray now we're just ready to process the requests. So, the final problem: where is the channel for the service host to receive and transmit the JSON-RPC messages?
+
