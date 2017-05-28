@@ -107,3 +107,31 @@ We will use `IJsonRpcServiceHost` to process the incoming requests. Note that `I
 ## Listen for the requests
 Hooray now we're just ready to process the requests. So, the final problem: where is the channel for the service host to receive and transmit the JSON-RPC messages?
 
+Currently, JsonRpc.Standard supports the
+* JSON-RPC calls over `Stream`s/`TextReader/TextWriter`s
+* JSON-RPC calls over HTTP
+
+For testing purposes, here we use `ByLineTextMessageReader` and `ByLineTextMessageWriter` to read and write JSON-RPC messages line-by-line from and to the console.
+```c#
+static void Main(string[] args)
+{
+    Console.OutputEncoding = Encoding.UTF8;
+    // Configure & build service host
+    var host = BuildServiceHost();
+    // Use MessageReader/MessageWriter to read and write messages.
+    var serverHandler = new StreamRpcServerHandler(host);
+    // Though it's suggested that all feature types be interface types, for sake of
+    // simplicity, here we just use a concrete class.
+    var session = new LibrarySessionFeature();
+    serverHandler.DefaultFeatures.Set(session);
+    // Messages come from Console
+    using (var reader = new ByLineTextMessageReader(Console.In))
+    using (var writer = new ByLineTextMessageWriter(Console.Out))
+    using (serverHandler.Attach(reader, writer))
+    {
+        // Wait for exit
+        session.CancellationToken.WaitHandle.WaitOne();
+    }
+    Console.WriteLine("Server exited.");
+}
+```
