@@ -74,3 +74,31 @@ Some points worth noting:
     *    Especially, you may add a common prefix for all the JSON-RPC method names in a service class by applying `[JsonRpcScope(MethodPrefix = "prefix.")]`.
 *   By default, service classes must have a public parameterless constructor. Or you need to implement your own `IServiceFactory` and pass it to `ServiceHostBuilder`.
     *    If you need to use DI, consider passing your service provider as some `Feature`, and in your own `IServiceFactory` implementation, you may get the service provider from `RequestContext.Features`; then you may create the service instances using DI. See [`JsonRpc.AspNetCore.HttpContextServiceFactory`](https://github.com/CXuesong/JsonRpc.Standard/blob/master/JsonRpc.AspNetCore/HttpContextServiceFactory.cs) for an example implementation.
+
+## Listen for the requests
+First of all, we need to put all the service classes together, and do some basic configurations, so that it can actually process the `RequestMessage`s, and return the expected `ResponseMessage`s. This is where `IJsonRpcServiceHost` comes in. To configure the services, you need `JsonRpcServiceHostBuilder`, which can build `IJsonRpcServiceHost` instances. you may write something like this
+```c#
+private static IJsonRpcServiceHost BuildServiceHost()
+{
+    var builder = new JsonRpcServiceHostBuilder
+    {
+        ContractResolver = new JsonRpcContractResolver
+        {
+            // Use camelcase for RPC method names.
+            NamingStrategy = new CamelCaseJsonRpcNamingStrategy(),
+            // Use camelcase for the property names in parameter value objects
+            ParameterValueConverter = new CamelCaseJsonValueConverter()
+        },
+    };
+    // Register all the services (public classes) found in the assembly
+    builder.Register(typeof(Program).GetTypeInfo().Assembly);
+    // Add a middleware to log the requests and responses
+    builder.Intercept(async (context, next) =>
+    {
+        Console.WriteLine("> {0}", context.Request);
+        await next();
+        Console.WriteLine("< {0}", context.Response);
+    });
+    return builder.Build();
+}
+```
