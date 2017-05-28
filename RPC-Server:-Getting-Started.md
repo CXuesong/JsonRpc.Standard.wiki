@@ -69,6 +69,8 @@ Some points worth noting:
 *   You may specify `AllowExtensionData = true` in the attribute to allow extra parameters passed to the method. You can later extract the parameters from `RequestContext.Request` property.
 *   Method-overloading is supported by distingushing the method parameter count and type (Number/String/Array/Object).
 *   You can report an error by returning a `ResponseError` object or throwing a `JsonRpcException` in your service implementation.
-*   You can set the response manually by setting  `RequestContext.Response` property.
+*   You can set the response by manually setting  `RequestContext.Response` property. This will override the return value of the JSON-RPC method handler.
 *   You can control the granularity of the settings by using, e.g., `JsonRpcScopeAttribute` & `JsonRpcParameterAttribute`.
-*   Service classes must have a public parameterless constructor. Or you may need to implement your own `IServiceFactory` and pass it to `ServiceHostBuilder`.
+    *    Especially, you may add a common prefix for all the JSON-RPC method names in a service class by applying `[JsonRpcScope(MethodPrefix = "prefix.")]`.
+*   By default, service classes must have a public parameterless constructor. Or you need to implement your own `IServiceFactory` and pass it to `ServiceHostBuilder`.
+    *    If you need to use DI, consider passing your service provider as some `Feature`, and in your own `IServiceFactory` implementation, you may get the service provider from `RequestContext.Features`; then you may create the service instances using DI. See [`JsonRpc.AspNetCore.HttpContextServiceFactory`](https://github.com/CXuesong/JsonRpc.Standard/blob/master/JsonRpc.AspNetCore/HttpContextServiceFactory.cs) for an example implementation.
