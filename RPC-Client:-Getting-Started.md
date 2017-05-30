@@ -39,7 +39,7 @@ public interface IExampleStub
 }
 ```
 
-You can either declare the methods as synchronous (returns `void` or something) or asynchronous (returns `Task` or `Task<T>`) depending on your own, then mark all the methods with `JsonRpcMethodAttribute`.
+You can either declare the methods as synchronous (returns `void` or something) or asynchronous (returns `Task` or `Task<T>`) depending on your own, then mark all the methods with `JsonRpcMethodAttribute`. The `CancellationToken` passed into the methods are used to cancel the request.
 
 After that, you can build a proxy class that implements this stub interface with JSON-RPC requests.
 ```c#
@@ -71,3 +71,5 @@ using (var handler = new HttpRpcClientHandler
     }
 }
 ```
+Now you're invoking RPC methods in the way of invoking an implemented interface.
+
