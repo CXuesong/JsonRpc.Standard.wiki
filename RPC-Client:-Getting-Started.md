@@ -27,15 +27,47 @@ We may expect some output like
 There is another way to invoke JSON-RPC methods, and this is where the magic happens :D
 
 First, you need to write a stub interface for your RPC methods of interest.
-
 ```c#
 public interface IExampleStub
 {
     [JsonRpcMethod("add")]
-    Task<int> AddAsync(int x, int y);
+    Task<int> AddAsync(int x, int y, CancellationToken ct = default(CancellationToken));
     [JsonRpcMethod]
     int Add(int x, int y);
     [JsonRpcMethod(IsNotification = true)]
     Task CancelRequest(MessageId requestId);
+}
+```
+
+You can either declare the methods as synchronous (returns `void` or something) or asynchronous (returns `Task` or `Task<T>`) depending on your own, then mark all the methods with `JsonRpcMethodAttribute`.
+
+After that, you can build a proxy class that implements this stub interface with JSON-RPC requests.
+```c#
+using (var handler = new HttpRpcClientHandler
+{
+    EndpointUrl = "http://example.org/json-rpc"
+})
+{
+    var client = new JsonRpcClient(clientHandler);
+    var builder = new JsonRpcProxyBuilder
+    {
+        ContractResolver = new JsonRpcContractResolver
+        {
+            NamingStrategy = new CamelCaseJsonRpcNamingStrategy(),
+            ParameterValueConverter = new CamelCaseJsonValueConverter()
+        }
+    };
+    var proxy = builder.CreateProxy<IExampleStub>(client);
+    try
+    {
+        var result = await proxy.AddAsync(10, 15);
+        Console.WriteLine(result);
+    } catch (JsonRpcRemoteException ex)
+    {
+        // remote exceptions; e.g. method not found
+    } catch (JsonRpcClientException ex)
+    {
+        // other client-side exceptions
+    }
 }
 ```
