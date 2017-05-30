@@ -9,14 +9,13 @@ Depending on the channel you choose to send and receive the messages, you may wa
 
 Suppose there is a JSON-RPC API endpoint located at `http://example.org/json-rpc`, here is how we call its method
 ```c#
-using (var handler =
-    new HttpRpcClientHandler
-    {
-        EndpointUrl = "http://example.org/json-rpc"
-    })
+using (var handler = new HttpRpcClientHandler
+{
+    EndpointUrl = "http://example.org/json-rpc"
+})
 {
     var client = new JsonRpcClient(clientHandler);
-    var response = await client.SendRequestAsync("add", JToken.FromObject(new {x = 10, y = 15}), CancellationToken.None);
+    var response = await client.SendRequestAsync("add", JToken.FromObject(new { x = 10, y = 15 }), CancellationToken.None);
     Console.WriteLine(response.ToString());
 }
 ```
@@ -25,3 +24,18 @@ We may expect some output like
 {"version":"2.0","id":"123456#1","result":25}
 ```
 ## Using dynamic-implemented proxy builder
+There is another way to invoke JSON-RPC methods, and this is where the magic happens :D
+
+First, you need to write a stub interface for your RPC methods of interest.
+
+```c#
+public interface IExampleStub
+{
+    [JsonRpcMethod("add")]
+    Task<int> AddAsync(int x, int y);
+    [JsonRpcMethod]
+    int Add(int x, int y);
+    [JsonRpcMethod(IsNotification = true)]
+    Task CancelRequest(MessageId requestId);
+}
+```
