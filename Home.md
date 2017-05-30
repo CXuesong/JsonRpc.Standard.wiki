@@ -3,7 +3,7 @@
 * [Advanced Usages](/CXuesong/JsonRpc.Standard/wiki/RPC-Server:-Advanced-Usages)
 
 ## Client
-* [Getting Started](/CXuesong/JsonRpc.Standard/wiki/RPC-Client:-Getting-Started) (Under construction)
+* [Getting Started](/CXuesong/JsonRpc.Standard/wiki/RPC-Client:-Getting-Started)
 
 ## Working with…
 * [Streams](JsonRpc.Streams) (Under construction)
