@@ -73,6 +73,8 @@ using (var handler = new HttpRpcClientHandler
 ```
 Now you're invoking RPC methods in the way of invoking an implemented interface.
 
+For more examples on JSON-RPC service stub, see [UnitTestProject1/Helpers/TestJsonRpcService.cs](https://github.com/CXuesong/JsonRpc.Standard/blob/master/UnitTestProject1/Helpers/TestJsonRpcService.cs). There are also a lot of stub interfaces in [LanguageServer.VsCode/Contracts/Client folder in LanguageServer.NET](https://github.com/CXuesong/LanguageServer.NET/tree/master/LanguageServer.VsCode/Contracts/Client).
+
 ## Request cancellation
 While you may cancel a request on the client side (imagine how you cancel a HTTP request), there is actually no convention on how to cancel a request in JSON-RPC specification. This sometimes can be a problem, especially if you're using some Stream-based channel to transmit JSON-RPC messages. Though in some situations, there is a convention on it (e.g. [`$/cancelRequest` notification in LSP](https://github.com/Microsoft/language-server-protocol/blob/master/protocol.md#cancelRequest)), virtually there is no unified way to notify the server about the cancellation. Thus, `JsonRpcClient` offers an event named `RequestCancelling`, which is raised whenever a `SendAsync` or `SendxxxxAsync` method is cancelled. You may implement your own cancellation notification login in its event handler. For example, this snippet taken from `UnitTestProject1.ClientTests.ctor`, provides an implementation that whenever a request has been cancelled from the client, the client will automatically send a `cancelRequest` notification to the server.
 ```c#
