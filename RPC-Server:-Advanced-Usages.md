@@ -53,5 +53,6 @@ Server: Ellapsed time: 00:00:00.0005468
 00:00:00.9593365< {"id":"32106157#6","result":-2,"jsonrpc":"2.0"}
 Server: Ellapsed time: 00:00:00.0004628
 ```
+For another middleware example of converting `OperationCanceledException` emitted in JSON-RPC method handler into [LSP-compliant `RequestCancelled` error response](https://github.com/Microsoft/language-server-protocol/blob/master/protocol.md#cancelRequest), you may take a look at the implementation of [`UseCancellationHandling` of LanguageServer.VsCode/LanguageServerExtensions.cs in LanguageServer.NET](https://github.com/CXuesong/LanguageServer.NET/blob/master/LanguageServer.VsCode/LanguageServerExtensions.cs).
 
 ## Features
