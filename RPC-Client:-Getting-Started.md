@@ -2,6 +2,7 @@ This page covers the topic on how to consume the JSON-RPC API using JsonRpc.Stan
 
 ## Using `JsonRpcClient`
 The process of sending a JSON-RPC request and receiving its response is as follows
+![client-uml-seq](https://github.com/CXuesong/JsonRpc.Standard/blob/gh-pages/images/client-uml-seq.png)
 
 Depending on the channel you choose to send and receive the messages, you may want to use different implementation of `JsonRpcClientHandler`, and pass it into the constructor of `JsonRpcClient`.
 * Use `StreamRpcClientHandler` in `JsonRpc.Streams` for JSON-RPC calls over `Stream`s/`TextReader`s/`TextWriter`s.
