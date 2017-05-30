@@ -3,7 +3,7 @@ To install the core library of JsonRpc.Standard, run the following command in th
 Install-Package CXuesong.JsonRpc.Standard -Pre
 ```
 
-To implement or consume JSON-RPC methods over Streams, especially if you are working with [Language Server Protocol](https://github.com/Microsoft/language-server-protocol)
+To implement or consume JSON-RPC methods over Streams, especially if you are working with [Language Server Protocol](https://github.com/Microsoft/language-server-protocol),
 ```powershell
 Install-Package CXuesong.JsonRpc.Streams -Pre
 ```
