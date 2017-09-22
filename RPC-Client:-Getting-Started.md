@@ -27,7 +27,7 @@ We may expect some output like
 ## Using dynamic-implemented proxy builder
 There is another way to invoke JSON-RPC methods, and this is where the magic happens :D
 
-First, you need to write a stub interface for your RPC methods of interest.
+First, you need to write a stub interface (or abstract class, since v0.4) for your RPC methods of interest.
 ```c#
 public interface IExampleStub
 {
