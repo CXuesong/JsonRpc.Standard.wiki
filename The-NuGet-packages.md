@@ -3,7 +3,7 @@ To install the core library of JsonRpc.Standard, run the following command in th
 Install-Package CXuesong.JsonRpc.Standard -Pre
 ```
 
-To make use of dynamic proxy to build JSON RPC implementations for your stub abstract class or interface (since v0.4),
+To make use of dynamic proxy to build client-side JSON RPC implementations from your stub abstract class or interface (since v0.4),
 ```powershell
 Install-Package CXuesong.JsonRpc.DynamicProxy -Pre
 ```
