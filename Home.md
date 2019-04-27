@@ -1,6 +1,7 @@
 Welcome to JsonRpc.Standard!
 
 * [The NuGet packages](The-NuGet-packages): Choosing the correct packages
+* [Library documentation](https://cxuesong.github.io/JsonRpc.Standard/)
 
 ## Server
 * [Getting Started](/CXuesong/JsonRpc.Standard/wiki/RPC-Server:-Getting-Started)
